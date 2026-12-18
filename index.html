@@ -101,10 +101,13 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   .btn:hover { filter: brightness(1.04); }
   .btn:active { transform: translateY(1px); }
   .btn[disabled] { opacity: 0.6; cursor: default; }
-  input:focus-visible, textarea:focus-visible, .btn:focus-visible, .done h2:focus-visible { outline: 3px solid #14503f; outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, .done h2:focus-visible { outline: 3px solid #14503f; outline-offset: 2px; }
   #status { margin: 0; min-height: 1.6em; font-size: 15px; color: var(--gold-text); }
   #status.bad { color: var(--bad); }
   .hint { color: var(--muted); font-size: 14px; }
+  .combo { display: flex; gap: 8px; }
+  .combo input { flex: 1; min-width: 0; }
+  select { appearance: auto; padding: 13px 12px; border-radius: 12px; border: 1px solid var(--field-line); background: var(--field); color: var(--ink); font: inherit; font-weight: 500; line-height: 1.55; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .done h2 { margin: 0; font-size: 24px; color: var(--green); }
   .done p { margin: 0; color: var(--muted); }
@@ -148,7 +151,10 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
       <div class="field">
         <label for="rel">Cô xin phép gọi phụ huynh là:</label>
         <span class="hint" id="rel-hint">Để cô nhớ đúng bé. Ví dụ: mẹ bé Vy</span>
-        <input type="text" id="rel" autocomplete="off" maxlength="60" value="mẹ bé " aria-describedby="rel-hint">
+        <div class="combo">
+          <select id="rel-pre" aria-label="Mẹ hay ba của bé"><option value="mẹ bé">mẹ bé</option><option value="ba bé">ba bé</option></select>
+          <input type="text" id="rel" autocomplete="off" maxlength="40" placeholder="Tên bé" aria-describedby="rel-hint">
+        </div>
       </div>
       <div class="hp" aria-hidden="true"><label for="site">Để trống</label><input type="text" id="site" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="row">
@@ -189,10 +195,8 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   // Form ba trang: 1 nhận xét, 2 tên, 3 xác nhận tên + "mẹ bé ..."
   var form = $('form'), status = $('status'), send = $('send');
   var p1 = $('p1'), p2 = $('p2'), p3 = $('p3');
-  var REL_PREFIX = 'mẹ bé ';
   function say(msg, bad) { status.textContent = msg; status.className = bad ? 'bad' : ''; }
   function show(p) { [p1, p2, p3].forEach(function (x) { x.hidden = x !== p; }); }
-  function endCaret(el) { el.focus(); var n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) {} }
 
   function goPage2() {
     if ($('review').value.trim().length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
@@ -203,13 +207,13 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
     if (!n) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
     say('', false);
     $('name2').value = n;                       // lấy tên vừa nhập điền sẵn
-    if (!$('rel').value.trim()) $('rel').value = REL_PREFIX;
-    show(p3); endCaret($('rel'));
+    show(p3); $('rel').focus();
   }
   function back1() { say('', false); show(p1); $('review').focus(); }
   function back2() { say('', false); show(p2); $('name').focus(); }
   function back3() { say('', false); $('name').value = $('name2').value; show(p2); $('name').focus(); }
 
+  ['review', 'name', 'name2', 'rel'].forEach(function (id) { $(id).addEventListener('input', function () { if (status.className) say('', false); }); });
   $('next').addEventListener('click', goPage2);
   $('next2').addEventListener('click', goPage3);
   $('back2').addEventListener('click', back1);
@@ -220,11 +224,12 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
     if (!p1.hidden) { goPage2(); return; }
     if (!p2.hidden) { goPage3(); return; }
     var name = $('name2').value.trim();
-    var rel = $('rel').value.replace(/\s+/g, ' ').trim();
+    var kid = $('rel').value.replace(/\s+/g, ' ').trim();
+    var rel = $('rel-pre').value + ' ' + kid;
     var text = $('review').value.trim();
 
     if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name2').focus(); return; }
-    if (!rel || rel.toLowerCase() === REL_PREFIX.trim()) { say('Phụ huynh nhập tên bé giúp cô nhé. Ví dụ: mẹ bé Vy', true); endCaret($('rel')); return; }
+    if (!kid) { say('Phụ huynh nhập tên bé giúp cô nhé.', true); $('rel').focus(); return; }
     if (text.length < 10) { back1(); say('Nhận xét cần có ít nhất 10 ký tự.', true); return; }
     if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
 
