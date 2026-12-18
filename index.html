@@ -87,7 +87,12 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
   label { padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
   input[type="text"], textarea { width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--field-line); background: var(--field); color: var(--ink); font: inherit; line-height: 1.55; }
-  textarea { min-height: 190px; resize: vertical; }
+  textarea { min-height: 150px; resize: vertical; }
+  .prompts { color: var(--ink); font-size: 15px; line-height: 1.5; margin-bottom: 6px; }
+  .prompts p { margin: 0 0 4px; }
+  .prompts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .prompts li { padding-left: 16px; position: relative; }
+  .prompts li::before { content: "•"; position: absolute; left: 2px; }
   #review { border: 2px solid #e0a928; background: #fffefa; box-shadow: 0 0 0 5px rgba(255,208,74,0.35); }
   ::placeholder { color: #6a7a6c; opacity: 1; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -110,7 +115,14 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
       <p class="step">Trang 1 / 3</p>
       <div class="field">
         <label for="review">Nhận xét</label>
-        <textarea id="review" name="review" maxlength="2000" placeholder="Phụ huynh có thể chia sẻ:&#10;• Bé tiến bộ thế nào sau khi học với cô?&#10;• Điều phụ huynh hài lòng nhất ở lớp là gì?"></textarea>
+        <div class="prompts" id="prompts">
+          <p>Phụ huynh có thể chia sẻ:</p>
+          <ul>
+            <li>Khoảnh khắc nào ở bé khiến phụ huynh vui hoặc bất ngờ từ khi học với cô?</li>
+            <li>Điều phụ huynh hài lòng nhất ở lớp là gì?</li>
+          </ul>
+        </div>
+        <textarea id="review" name="review" maxlength="2000" aria-describedby="prompts" placeholder="Từ khi học với cô, bé nhà mình…"></textarea>
       </div>
       <div class="row"><button type="button" class="btn" id="next">Tiếp tục</button></div>
     </div>
