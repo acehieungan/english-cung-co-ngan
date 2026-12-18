@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap">
 <style>
-/* Layout: one column, wordmark, a thank-you invitation, then a two-page review form (page 1 comment, page 2 name). Bright gold theme with deep green text and buttons. */
+/* Layout: one column, wordmark, a thank-you invitation, then a two-page review form (page 1 comment, page 2 name). Bright multi-tone gold theme (champagne, bright gold, amber, antique gold) with deep green text and buttons. */
 :root {
-  --bg: #fff3c9;
+  --bg: #ffe9a0;
   --panel: #ffffff;
-  --line: #efc95f;
+  --line: #e8b94a;
   --ink: #12332c;
   --muted: #4b6860;
   --green: #14503f;
@@ -31,7 +31,13 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { background: radial-gradient(ellipse 860px 560px at 50% 110px, #ffd04a 0%, #ffe48a 42%, #fff3c9 100%) no-repeat, var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body { min-height: 100vh; background:
+  linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 62%),
+  radial-gradient(ellipse 760px 440px at 14% 6%, rgba(255,248,214,0.95) 0%, rgba(255,248,214,0) 64%),
+  radial-gradient(ellipse 820px 520px at 86% 24%, rgba(255,196,56,0.85) 0%, rgba(255,196,56,0) 66%),
+  radial-gradient(ellipse 980px 620px at 46% 108%, rgba(212,146,22,0.80) 0%, rgba(212,146,22,0) 68%),
+  linear-gradient(160deg, #fff2c4 0%, #ffd96e 36%, #f6bb3c 68%, #e6a62c 100%) no-repeat,
+  var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -79,7 +85,7 @@ body { background: radial-gradient(ellipse 860px 560px at 50% 110px, #ffd04a 0%,
 </section>
 
 <style>
-  form, .done { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 14px 34px rgba(150,100,0,0.22); }
+  form, .done { border: 2px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, #fff3b8 0%, #f6c445 28%, #c98a14 55%, #ffe27a 80%, #f2b632 100%) border-box; border-radius: 18px; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 14px 34px rgba(150,100,0,0.22); }
   .page { display: flex; flex-direction: column; gap: 18px; }
   .step { margin: 0; color: var(--muted); font-size: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
