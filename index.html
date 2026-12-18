@@ -69,10 +69,16 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 26px rgba(150,100,0,0.18); }
   .card p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
   .card .who { color: var(--muted); font-size: 14.5px; }
+  .more-row { margin-top: 14px; }
+  .card .edit { align-self: flex-start; min-height: 40px; padding: 0 18px; font-size: 15px; }
+  .card textarea { min-height: 120px; }
+  .edit-msg { min-height: 1.4em; font-size: 15px; color: var(--gold-text); }
+  .edit-msg.bad { color: var(--bad); }
 </style>
 <section class="sec" id="wallsec" aria-labelledby="wall-h" hidden>
   <h2 class="wall-h" id="wall-h">Nhận xét của phụ huynh</h2>
   <ul class="list" id="wall"></ul>
+  <div class="row more-row"><button type="button" class="btn ghost" id="more" hidden>Xem thêm đánh giá</button></div>
 </section>
 
 <section class="lead" aria-labelledby="lead-h">
@@ -161,30 +167,83 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   <div class="done" id="done" hidden>
     <h2 tabindex="-1" id="done-h">Cảm ơn phụ huynh</h2>
     <p>Nhận xét đã gửi cho cô.</p>
+    <div class="row"><button type="button" class="btn ghost" id="editmine" hidden>Sửa nhận xét</button></div>
   </div>
 </section>
 </div>
 
-<!-- Nhận xét đã duyệt: mỗi mục có name và text. Danh sách này do cô duyệt, không ai tự thêm vào được. Khi để trống, phần nhận xét được ẩn. -->
-<script type="application/json" id="reviews-data">[]</script>
 <script>
 (function () {
-  // Email nhận đánh giá mới (dịch vụ FormSubmit gửi về email này).
-  var FORM_EMAIL = "ngan.trantien.3579@gmail.com";
+  // Địa chỉ ứng dụng web Google Apps Script (Google Sheet của cô), kết thúc bằng /exec.
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbyCjvZQ4w2h7izT3KQ6D-9_hAAkyxNZZ6mBPx_BmmrLEmleU83CQDZRxr3InqGJKLhlRg/exec";
+  var SHOW_FIRST = 5;   // số đánh giá hiện sẵn, còn lại nằm sau nút Xem thêm
 
   var $ = function (id) { return document.getElementById(id); };
 
-  // Tường nhận xét (chỉ hiện khi đã có nhận xét được duyệt)
-  var data = [];
-  try { data = JSON.parse($('reviews-data').textContent) || []; } catch (e) { data = []; }
-  var wall = $('wall');
-  data.forEach(function (r) {
-    var li = document.createElement('li'); li.className = 'card';
-    var p = document.createElement('p'); p.textContent = r.text || '';
-    var w = document.createElement('div'); w.className = 'who'; w.textContent = r.name || '';
-    li.appendChild(p); li.appendChild(w); wall.appendChild(li);
+  // Tường nhận xét: lấy từ Google Sheet, mới nhất trước. Chỉ hiện khi đã có nhận xét.
+  var wall = $('wall'), more = $('more');
+  var mine = {}; try { mine = JSON.parse(localStorage.getItem('mine') || '{}') || {}; } catch (e) {}   // mã sửa chỉ nằm trên máy người đã gửi
+  var current = [], editing = false, lastId = '';
+  function renderWall(list) {
+    current = list; wall.textContent = '';
+    list.forEach(function (r, i) {
+      var li = document.createElement('li'); li.className = 'card'; if (i >= SHOW_FIRST) li.hidden = true;
+      li.setAttribute('data-id', r.id || '');
+      var p = document.createElement('p'); p.textContent = r.text || '';
+      var w = document.createElement('div'); w.className = 'who'; w.textContent = r.name || '';
+      li.appendChild(p); li.appendChild(w);
+      if (r.id && mine[r.id]) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost edit'; b.textContent = 'Sửa nhận xét';
+        b.addEventListener('click', function () { openEdit(r, li); });
+        li.appendChild(b);
+      }
+      wall.appendChild(li);
+    });
+    more.hidden = list.length <= SHOW_FIRST;
+    $('wallsec').hidden = list.length === 0;
+  }
+  function openEdit(r, li) {
+    editing = true; li.hidden = false; li.textContent = '';
+    var ta = document.createElement('textarea'); ta.maxLength = 2000; ta.value = r.text || ''; ta.setAttribute('aria-label', 'Nhận xét');
+    var msg = document.createElement('p'); msg.className = 'edit-msg'; msg.setAttribute('role', 'status');
+    var row = document.createElement('div'); row.className = 'row';
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'btn'; save.textContent = 'Lưu';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn ghost'; cancel.textContent = 'Huỷ';
+    row.appendChild(save); row.appendChild(cancel);
+    li.appendChild(ta); li.appendChild(msg); li.appendChild(row);
+    function bad(t) { msg.textContent = t; msg.className = 'edit-msg bad'; }
+    cancel.addEventListener('click', function () { editing = false; renderWall(current); });
+    save.addEventListener('click', function () {
+      var t = ta.value.trim();
+      if (t.length < 10) { bad('Nhận xét cần có ít nhất 10 ký tự.'); ta.focus(); return; }
+      save.disabled = true; msg.textContent = 'Đang lưu...'; msg.className = 'edit-msg';
+      fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams({ action: 'edit', id: r.id, token: mine[r.id], text: t }) })
+        .then(function (res) { return res.json(); }).then(function (j) {
+          if (j && j.ok) { r.text = t; editing = false; renderWall(current); loadWall(); }
+          else { bad('Chưa sửa được. Phụ huynh thử lại sau ít phút nhé.'); }
+        }).catch(function () { bad('Chưa sửa được. Phụ huynh kiểm tra mạng rồi thử lại nhé.'); })
+        .then(function () { save.disabled = false; });
+    });
+    ta.focus();
+  }
+  function loadWall() {
+    if (!SHEET_URL || SHEET_URL.indexOf('__') === 0) return;
+    fetch(SHEET_URL).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.reviews) {
+        try { localStorage.setItem('wall', JSON.stringify(j.reviews)); } catch (e) {}
+        if (!editing) renderWall(j.reviews);   // đang sửa dở thì không vẽ lại, tránh mất chữ
+      }
+    }).catch(function () {});
+  }
+  more.addEventListener('click', function () {
+    [].forEach.call(wall.children, function (li) { li.hidden = false; }); more.hidden = true;
   });
-  $('wallsec').hidden = data.length === 0;
+  try { var saved = JSON.parse(localStorage.getItem('wall') || '[]'); if (saved.length) renderWall(saved); } catch (e) {}   // hiện ngay bản đã tải lần trước
+  loadWall();
+  $('editmine').addEventListener('click', function () {
+    var li = wall.querySelector('[data-id="' + lastId + '"]'), b = li && li.querySelector('.edit');
+    if (b) { li.scrollIntoView({ block: 'center' }); b.click(); }
+  });
 
   // Form ba trang: 1 nhận xét, 2 tên, 3 xác nhận tên + "mẹ bé ..."
   var form = $('form'), status = $('status'), send = $('send');
@@ -226,23 +285,21 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
     if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name2').focus(); return; }
     if (!rel || rel.toLowerCase() === REL_PREFIX.trim()) { say('Phụ huynh nhập tên bé giúp cô nhé. Ví dụ: mẹ bé Vy', true); endCaret($('rel')); return; }
     if (text.length < 10) { back1(); say('Nhận xét cần có ít nhất 10 ký tự.', true); return; }
-    if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
+    if (!SHEET_URL || SHEET_URL.indexOf('__') === 0) { say('Trang chưa nối với nơi nhận đánh giá nên chưa gửi được.', true); return; }
 
     send.disabled = true; say('Đang gửi...', false);
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(FORM_EMAIL), {
+    fetch(SHEET_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        'Tên phụ huynh': name + ' (' + rel + ')',
-        'Nhận xét': text,
-        '_subject': 'Đánh giá mới: English Cùng Cô Ngân',
-        '_template': 'table',
-        '_captcha': 'false',
-        '_honey': $('site').value
-      })
+      body: new URLSearchParams({ name: name + ' (' + rel + ')', text: text, _honey: $('site').value })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && (j.success === true || j.success === 'true')) {
-        form.hidden = true; $('done').hidden = false; $('done-h').focus();
+      if (j && j.ok) {
+        if (j.id && j.token) { mine[j.id] = j.token; try { localStorage.setItem('mine', JSON.stringify(mine)); } catch (e) {} }
+        lastId = j.id || '';
+        renderWall([{ id: lastId, name: name + ' (' + rel + ')', text: text }].concat(current));   // hiện ngay, không chờ tải lại
+        $('editmine').hidden = !lastId;
+        form.hidden = true; $('done').hidden = false; $('done-h').focus(); loadWall();
+      } else if (j && j.error === 'busy') {
+        say('Hiện có nhiều người gửi cùng lúc. Phụ huynh thử lại sau ít phút nhé.', true);
       } else {
         say('Chưa gửi được. Phụ huynh thử lại sau ít phút nhé.', true);
       }
