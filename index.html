@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đánh giá English Cùng Cô Ngân</title>
-<meta name="description" content="Phụ huynh viết đánh giá về lớp tiếng Anh English Cùng Cô Ngân và xem các nhận xét đã đăng.">
+<meta name="description" content="Phụ huynh viết đánh giá về lớp tiếng Anh English Cùng Cô Ngân.">
 <meta property="og:title" content="Đánh giá English Cùng Cô Ngân">
 <meta property="og:description" content="Phụ huynh viết đánh giá về lớp tiếng Anh English Cùng Cô Ngân.">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap">
 <style>
-/* Layout: one column, wordmark, reviews wall, then the review form. Dark green theme from the page cover. */
+/* Layout: one column, wordmark, then a two-page review form (page 1 rating and comment, page 2 name). Dark green theme from the page cover. */
 :root {
   --bg: #0a100f;
   --panel: #0f1d1a;
@@ -31,6 +31,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%, #14503f 30%, #0f3830 55%, #0a100f 100%) no-repeat, var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+[hidden] { display: none !important; }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -64,19 +65,18 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   .card .stars { color: var(--gold-text); letter-spacing: 0.12em; font-size: 17px; line-height: 1; }
   .card p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
   .card .who { color: var(--muted); font-size: 14.5px; }
-  .empty { margin: 0; color: var(--muted); }
 </style>
-<section class="sec" aria-labelledby="wall-h">
+<section class="sec" id="wallsec" aria-labelledby="wall-h" hidden>
   <h2 id="wall-h">Nhận xét của phụ huynh</h2>
   <ul class="list" id="wall"></ul>
-  <p class="empty" id="empty">Chưa có nhận xét nào. Nhận xét đầu tiên sẽ hiện ở đây sau khi cô duyệt.</p>
 </section>
 
 <style>
-  form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  form, .done { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .page { display: flex; flex-direction: column; gap: 18px; }
+  .step { margin: 0; color: var(--muted); font-size: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
   label, legend { padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
-  .hint { margin: 0; color: var(--muted); font-size: 14px; }
   input[type="text"], textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; background: var(--field); color: var(--field-ink); font: inherit; line-height: 1.5; }
   textarea { min-height: 150px; resize: vertical; }
   ::placeholder { color: #6b7774; }
@@ -88,55 +88,66 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   .agree { display: flex; align-items: flex-start; gap: 10px; }
   .agree input { margin-top: 5px; width: 18px; height: 18px; accent-color: #d9b865; flex: none; }
   .agree label { font-weight: 400; color: var(--muted); }
-  .btn { appearance: none; align-self: flex-start; min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--gold); color: #1b1405; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
-  .btn:hover { filter: brightness(1.06); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { appearance: none; min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--gold); color: #1b1405; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+  .btn:hover { filter: brightness(1.08); }
   .btn[disabled] { opacity: 0.6; cursor: default; }
-  input:focus-visible, textarea:focus-visible, .btn:focus-visible, .agree input:focus-visible, a:focus-visible { outline: 3px solid #fff3cf; outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, .btn:focus-visible, .agree input:focus-visible { outline: 3px solid #fff3cf; outline-offset: 2px; }
   #status { margin: 0; min-height: 1.6em; font-size: 15px; color: var(--gold-text); }
   #status.bad { color: var(--bad); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .done h2 { margin: 0; }
+  .done p { margin: 0; color: var(--muted); }
 </style>
 <section class="sec" aria-labelledby="form-h">
   <h2 id="form-h">Viết đánh giá</h2>
   <form id="form" novalidate>
-    <div class="field">
-      <label for="name">Tên phụ huynh</label>
-      <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
-    </div>
-    <fieldset class="field">
-      <legend>Mức hài lòng</legend>
-      <div class="rate" id="rate">
-        <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 sao" aria-label="5 sao">★</label>
-        <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 sao" aria-label="4 sao">★</label>
-        <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 sao" aria-label="3 sao">★</label>
-        <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 sao" aria-label="2 sao">★</label>
-        <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 sao" aria-label="1 sao">★</label>
+    <div class="page" id="p1">
+      <p class="step">Trang 1 / 2</p>
+      <fieldset class="field">
+        <legend>Mức hài lòng</legend>
+        <div class="rate" id="rate">
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 sao" aria-label="5 sao">★</label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 sao" aria-label="4 sao">★</label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 sao" aria-label="3 sao">★</label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 sao" aria-label="2 sao">★</label>
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 sao" aria-label="1 sao">★</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="review">Nhận xét</label>
+        <textarea id="review" name="review" maxlength="2000"></textarea>
       </div>
-    </fieldset>
-    <div class="field">
-      <label for="review">Nhận xét</label>
-      <textarea id="review" name="review" maxlength="2000"></textarea>
+      <div class="row"><button type="button" class="btn" id="next">Tiếp tục</button></div>
     </div>
-    <div class="agree">
-      <input type="checkbox" id="agree" name="agree">
-      <label for="agree">Tôi đồng ý để cô hiển thị nhận xét và tên này trên trang.</label>
+
+    <div class="page" id="p2" hidden>
+      <p class="step">Trang 2 / 2</p>
+      <div class="field">
+        <label for="name">Tên phụ huynh</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
+      </div>
+      <div class="agree">
+        <input type="checkbox" id="agree" name="agree">
+        <label for="agree">Tôi đồng ý để cô hiển thị nhận xét và tên này trên trang.</label>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="site">Để trống</label><input type="text" id="site" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="row">
+        <button type="button" class="btn ghost" id="back">Quay lại</button>
+        <button type="submit" class="btn" id="send">Gửi đánh giá</button>
+      </div>
     </div>
-    <div class="hp" aria-hidden="true"><label for="site">Để trống</label><input type="text" id="site" name="_honey" tabindex="-1" autocomplete="off"></div>
-    <button type="submit" class="btn" id="send">Gửi đánh giá</button>
     <p id="status" role="status" aria-live="polite"></p>
   </form>
+  <div class="done" id="done" hidden>
+    <h2 tabindex="-1" id="done-h">Cảm ơn phụ huynh</h2>
+    <p>Nhận xét đã gửi cho cô.</p>
+  </div>
 </section>
-
-<style>
-  footer { color: var(--muted); font-size: 14.5px; }
-  footer a { color: var(--gold-text); }
-</style>
-<footer>
-  <a href="https://www.facebook.com/profile.php?id=61597677152919" target="_blank" rel="noopener noreferrer">Trang Facebook English Cùng Cô Ngân</a>
-</footer>
 </div>
 
-<!-- Nhận xét đã duyệt: mỗi mục có name, rating (1-5), text. Danh sách này do cô duyệt, không ai tự thêm vào được. -->
+<!-- Nhận xét đã duyệt: mỗi mục có name, rating (1-5), text. Danh sách này do cô duyệt, không ai tự thêm vào được. Khi để trống, phần nhận xét được ẩn. -->
 <script type="application/json" id="reviews-data">[]</script>
 <script>
 (function () {
@@ -145,7 +156,7 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
 
   var $ = function (id) { return document.getElementById(id); };
 
-  // Tường nhận xét
+  // Tường nhận xét (chỉ hiện khi đã có nhận xét được duyệt)
   var data = [];
   try { data = JSON.parse($('reviews-data').textContent) || []; } catch (e) { data = []; }
   var wall = $('wall');
@@ -159,22 +170,34 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
     var w = document.createElement('div'); w.className = 'who'; w.textContent = r.name || '';
     li.appendChild(st); li.appendChild(p); li.appendChild(w); wall.appendChild(li);
   });
-  $('empty').hidden = data.length > 0;
+  $('wallsec').hidden = data.length === 0;
 
-  // Gửi đánh giá
+  // Form hai trang
   var form = $('form'), status = $('status'), send = $('send');
+  var p1 = $('p1'), p2 = $('p2');
   function say(msg, bad) { status.textContent = msg; status.className = bad ? 'bad' : ''; }
+
+  function goNext() {
+    var rated = form.querySelector('input[name="rating"]:checked');
+    if (!rated) { say('Phụ huynh chọn số sao giúp cô nhé.', true); form.querySelector('input[name="rating"]').focus(); return; }
+    if ($('review').value.trim().length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
+    say('', false); p1.hidden = true; p2.hidden = false; $('name').focus();
+  }
+  function goBack() { say('', false); p2.hidden = true; p1.hidden = false; $('review').focus(); }
+
+  $('next').addEventListener('click', goNext);
+  $('back').addEventListener('click', goBack);
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!p1.hidden) { goNext(); return; }
     var name = $('name').value.trim();
     var rated = form.querySelector('input[name="rating"]:checked');
     var text = $('review').value.trim();
 
     if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
-    if (!rated) { say('Phụ huynh chọn số sao giúp cô nhé.', true); form.querySelector('input[name="rating"]').focus(); return; }
-    if (text.length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
     if (!$('agree').checked) { say('Phụ huynh tích đồng ý hiển thị thì cô mới đăng được nhận xét.', true); $('agree').focus(); return; }
+    if (!rated || text.length < 10) { goBack(); say('Phụ huynh kiểm tra lại sao và nhận xét nhé.', true); return; }
     if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
 
     send.disabled = true; say('Đang gửi...', false);
@@ -192,8 +215,7 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
       })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && (j.success === true || j.success === 'true')) {
-        form.reset();
-        say('Cảm ơn phụ huynh. Nhận xét đã gửi cho cô.', false);
+        form.reset(); form.hidden = true; $('done').hidden = false; $('done-h').focus();
       } else {
         say('Chưa gửi được. Phụ huynh thử lại sau ít phút nhé.', true);
       }
