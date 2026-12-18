@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đánh giá English Cùng Cô Ngân</title>
+<meta name="description" content="Phụ huynh viết đánh giá về lớp tiếng Anh English Cùng Cô Ngân và xem các nhận xét đã đăng.">
+<meta property="og:title" content="Đánh giá English Cùng Cô Ngân">
+<meta property="og:description" content="Phụ huynh viết đánh giá về lớp tiếng Anh English Cùng Cô Ngân.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap">
+<style>
+/* Layout: one column, wordmark, reviews wall, then the review form. Dark green theme from the page cover. */
+:root {
+  --bg: #0a100f;
+  --panel: #0f1d1a;
+  --line: #24433b;
+  --ink: #f1f4f2;
+  --muted: #a9b8b3;
+  --gold: linear-gradient(100deg, #f3df9e 0%, #d9b865 42%, #b48a33 72%, #8e6c24 100%);
+  --gold-text: #e3c06f;
+  --field: #f7f5ef;
+  --field-ink: #17211f;
+  --bad: #ffb4a8;
+  --font-display: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%, #14503f 30%, #0f3830 55%, #0a100f 100%) no-repeat, var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 56px; display: flex; flex-direction: column; gap: 36px; }
+  .mark { margin: 0; display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); }
+  .mark a { color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; }
+  .mark .top { margin-left: 6px; font-size: 16px; line-height: 1; white-space: nowrap; }
+  .mark .top i:first-child { font-weight: 500; letter-spacing: 0.01em; color: #9eaaa6; }
+  .mark .top i:last-child { font-weight: 700; letter-spacing: 0.16em; color: #d3dad6; }
+  .mark .big { margin-top: -11px; font-size: 60px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; }
+  .mark .big i { font-weight: 500; color: #fbf9f4; }
+  .mark .big b { display: inline-block; margin-left: 0.2em; padding: 0 0.06em 0.22em 0; margin-bottom: -0.22em; font-style: italic; font-weight: 800; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+  @media (max-width: 420px) { .mark .big { font-size: 48px; } .mark .top { font-size: 13px; } }
+</style>
+<div class="wrap">
+<header>
+  <h1 class="mark" aria-label="English Cùng Cô Ngân">
+    <a href="./" aria-hidden="true" tabindex="-1">
+      <span class="top"><i>English </i><i>CÙNG</i></span>
+      <span class="big"><i>Cô</i><b>Ngân</b></span>
+    </a>
+  </h1>
+</header>
+
+<style>
+  .sec h2 { margin: 0 0 14px; font-size: 24px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .card .stars { color: var(--gold-text); letter-spacing: 0.12em; font-size: 17px; line-height: 1; }
+  .card p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+  .card .who { color: var(--muted); font-size: 14.5px; }
+  .empty { margin: 0; color: var(--muted); }
+</style>
+<section class="sec" aria-labelledby="wall-h">
+  <h2 id="wall-h">Nhận xét của phụ huynh</h2>
+  <ul class="list" id="wall"></ul>
+  <p class="empty" id="empty">Chưa có nhận xét nào. Nhận xét đầu tiên sẽ hiện ở đây sau khi cô duyệt.</p>
+</section>
+
+<style>
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
+  label, legend { padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .hint { margin: 0; color: var(--muted); font-size: 14px; }
+  input[type="text"], textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; background: var(--field); color: var(--field-ink); font: inherit; line-height: 1.5; }
+  textarea { min-height: 150px; resize: vertical; }
+  ::placeholder { color: #6b7774; }
+  .rate { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+  .rate input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .rate label { cursor: pointer; font-size: 34px; line-height: 1; padding: 2px 3px; color: #3b5750; }
+  .rate input:checked ~ label, .rate label:hover, .rate label:hover ~ label { color: #e3c06f; }
+  .rate input:focus-visible + label { outline: 3px solid #fff3cf; outline-offset: 2px; border-radius: 6px; }
+  .agree { display: flex; align-items: flex-start; gap: 10px; }
+  .agree input { margin-top: 5px; width: 18px; height: 18px; accent-color: #d9b865; flex: none; }
+  .agree label { font-weight: 400; color: var(--muted); }
+  .btn { appearance: none; align-self: flex-start; min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--gold); color: #1b1405; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
+  .btn:hover { filter: brightness(1.06); }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
+  input:focus-visible, textarea:focus-visible, .btn:focus-visible, .agree input:focus-visible, a:focus-visible { outline: 3px solid #fff3cf; outline-offset: 2px; }
+  #status { margin: 0; min-height: 1.6em; font-size: 15px; color: var(--gold-text); }
+  #status.bad { color: var(--bad); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+<section class="sec" aria-labelledby="form-h">
+  <h2 id="form-h">Viết đánh giá</h2>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="name">Tên phụ huynh</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
+    </div>
+    <fieldset class="field">
+      <legend>Mức hài lòng</legend>
+      <div class="rate" id="rate">
+        <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 sao" aria-label="5 sao">★</label>
+        <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 sao" aria-label="4 sao">★</label>
+        <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 sao" aria-label="3 sao">★</label>
+        <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 sao" aria-label="2 sao">★</label>
+        <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 sao" aria-label="1 sao">★</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="review">Nhận xét</label>
+      <textarea id="review" name="review" maxlength="2000"></textarea>
+    </div>
+    <div class="agree">
+      <input type="checkbox" id="agree" name="agree">
+      <label for="agree">Tôi đồng ý để cô hiển thị nhận xét và tên này trên trang.</label>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="site">Để trống</label><input type="text" id="site" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="btn" id="send">Gửi đánh giá</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<style>
+  footer { color: var(--muted); font-size: 14.5px; }
+  footer a { color: var(--gold-text); }
+</style>
+<footer>
+  <a href="https://www.facebook.com/profile.php?id=61597677152919" target="_blank" rel="noopener noreferrer">Trang Facebook English Cùng Cô Ngân</a>
+</footer>
+</div>
+
+<!-- Nhận xét đã duyệt: mỗi mục có name, rating (1-5), text. Danh sách này do cô duyệt, không ai tự thêm vào được. -->
+<script type="application/json" id="reviews-data">[]</script>
+<script>
+(function () {
+  // Email nhận đánh giá mới (dịch vụ FormSubmit gửi về email này).
+  var FORM_EMAIL = "ngan.trantien.3579@gmail.com";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Tường nhận xét
+  var data = [];
+  try { data = JSON.parse($('reviews-data').textContent) || []; } catch (e) { data = []; }
+  var wall = $('wall');
+  data.forEach(function (r) {
+    var li = document.createElement('li'); li.className = 'card';
+    var n = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
+    var st = document.createElement('div'); st.className = 'stars';
+    st.textContent = '★★★★★'.slice(0, n);
+    st.setAttribute('role', 'img'); st.setAttribute('aria-label', n + ' trên 5 sao');
+    var p = document.createElement('p'); p.textContent = r.text || '';
+    var w = document.createElement('div'); w.className = 'who'; w.textContent = r.name || '';
+    li.appendChild(st); li.appendChild(p); li.appendChild(w); wall.appendChild(li);
+  });
+  $('empty').hidden = data.length > 0;
+
+  // Gửi đánh giá
+  var form = $('form'), status = $('status'), send = $('send');
+  function say(msg, bad) { status.textContent = msg; status.className = bad ? 'bad' : ''; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('name').value.trim();
+    var rated = form.querySelector('input[name="rating"]:checked');
+    var text = $('review').value.trim();
+
+    if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
+    if (!rated) { say('Phụ huynh chọn số sao giúp cô nhé.', true); form.querySelector('input[name="rating"]').focus(); return; }
+    if (text.length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
+    if (!$('agree').checked) { say('Phụ huynh tích đồng ý hiển thị thì cô mới đăng được nhận xét.', true); $('agree').focus(); return; }
+    if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
+
+    send.disabled = true; say('Đang gửi...', false);
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(FORM_EMAIL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        'Tên phụ huynh': name,
+        'Số sao': rated.value + '/5',
+        'Nhận xét': text,
+        '_subject': 'Đánh giá mới: English Cùng Cô Ngân',
+        '_template': 'table',
+        '_captcha': 'false',
+        '_honey': $('site').value
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && (j.success === true || j.success === 'true')) {
+        form.reset();
+        say('Cảm ơn phụ huynh. Nhận xét đã gửi cho cô.', false);
+      } else {
+        say('Chưa gửi được. Phụ huynh thử lại sau ít phút nhé.', true);
+      }
+    }).catch(function () {
+      say('Chưa gửi được. Phụ huynh kiểm tra mạng rồi thử lại nhé.', true);
+    }).then(function () { send.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
