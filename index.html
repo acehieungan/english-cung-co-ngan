@@ -76,7 +76,7 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
 </section>
 
 <section class="lead" aria-labelledby="lead-h">
-  <h2 id="lead-h">Chia sẻ cảm nhận của phụ huynh</h2>
+  <h2 id="lead-h">Chia sẻ cảm nhận của Phụ Huynh</h2>
   <p>Cảm ơn Phụ Huynh rất nhiều!</p>
 </section>
 
@@ -112,7 +112,7 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
 <section aria-label="Biểu mẫu đánh giá">
   <form id="form" novalidate>
     <div class="page" id="p1">
-      <p class="step">Trang 1 / 3</p>
+      <p class="step">Trang 1 / 2</p>
       <div class="field">
         <label for="review">Nhận xét</label>
         <div class="prompts" id="prompts">
@@ -128,27 +128,14 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
     </div>
 
     <div class="page" id="p2" hidden>
-      <p class="step">Trang 2 / 3</p>
+      <p class="step">Trang 2 / 2</p>
       <div class="field">
         <label for="name">Tên phụ huynh</label>
         <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
       </div>
-      <div class="row">
-        <button type="button" class="btn ghost" id="back2">Quay lại</button>
-        <button type="button" class="btn" id="next2">Tiếp tục</button>
-      </div>
-    </div>
-
-    <div class="page" id="p3" hidden>
-      <p class="step">Trang 3 / 3</p>
-      <div class="field">
-        <label for="rel">Cô xin phép gọi phụ huynh là:</label>
-        <span class="hint" id="rel-hint">Để cô nhớ đúng bé. Ví dụ: mẹ bé Vy</span>
-        <input type="text" id="rel" autocomplete="off" maxlength="60" value="mẹ bé " aria-describedby="rel-hint">
-      </div>
       <div class="hp" aria-hidden="true"><label for="site">Để trống</label><input type="text" id="site" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="row">
-        <button type="button" class="btn ghost" id="back3">Quay lại</button>
+        <button type="button" class="btn ghost" id="back">Quay lại</button>
         <button type="submit" class="btn" id="send">Gửi đánh giá</button>
       </div>
     </div>
@@ -182,46 +169,29 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
   });
   $('wallsec').hidden = data.length === 0;
 
-  // Form ba trang: 1 nhận xét, 2 tên phụ huynh, 3 "mẹ bé ..."
+  // Form hai trang: 1 nhận xét, 2 tên phụ huynh
   var form = $('form'), status = $('status'), send = $('send');
-  var p1 = $('p1'), p2 = $('p2'), p3 = $('p3');
-  var REL_PREFIX = 'mẹ bé ';
+  var p1 = $('p1'), p2 = $('p2');
   function say(msg, bad) { status.textContent = msg; status.className = bad ? 'bad' : ''; }
-  function show(p) { [p1, p2, p3].forEach(function (x) { x.hidden = x !== p; }); }
-  function endCaret(el) { el.focus(); var n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) {} }
 
-  function goPage2() {
+  function goNext() {
     if ($('review').value.trim().length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
-    say('', false); show(p2); $('name').focus();
+    say('', false); p1.hidden = true; p2.hidden = false; $('name').focus();
   }
-  function goPage3() {
-    var n = $('name').value.trim();
-    if (!n) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
-    say('', false);
-    if (!$('rel').value.trim()) $('rel').value = REL_PREFIX;
-    show(p3); endCaret($('rel'));
-  }
-  function back1() { say('', false); show(p1); $('review').focus(); }
-  function back2() { say('', false); show(p2); $('name').focus(); }
-  function back3() { say('', false); show(p2); $('name').focus(); }
+  function goBack() { say('', false); p2.hidden = true; p1.hidden = false; $('review').focus(); }
 
-  ['review', 'name', 'rel'].forEach(function (id) { $(id).addEventListener('input', function () { if (status.className) say('', false); }); });
-  $('next').addEventListener('click', goPage2);
-  $('next2').addEventListener('click', goPage3);
-  $('back2').addEventListener('click', back1);
-  $('back3').addEventListener('click', back3);
+  ['review', 'name'].forEach(function (id) { $(id).addEventListener('input', function () { if (status.className) say('', false); }); });
+  $('next').addEventListener('click', goNext);
+  $('back').addEventListener('click', goBack);
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!p1.hidden) { goPage2(); return; }
-    if (!p2.hidden) { goPage3(); return; }
+    if (!p1.hidden) { goNext(); return; }
     var name = $('name').value.trim();
-    var rel = $('rel').value.replace(/\s+/g, ' ').trim();
     var text = $('review').value.trim();
 
-    if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); show(p2); $('name').focus(); return; }
-    if (!rel || rel.toLowerCase() === REL_PREFIX.trim()) { say('Phụ huynh nhập tên bé giúp cô nhé. Ví dụ: mẹ bé Vy', true); endCaret($('rel')); return; }
-    if (text.length < 10) { back1(); say('Nhận xét cần có ít nhất 10 ký tự.', true); return; }
+    if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
+    if (text.length < 10) { goBack(); say('Nhận xét cần có ít nhất 10 ký tự.', true); return; }
     if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
 
     send.disabled = true; say('Đang gửi...', false);
@@ -229,7 +199,7 @@ body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        'Tên phụ huynh': name + ' (' + rel + ')',
+        'Tên phụ huynh': name,
         'Nhận xét': text,
         '_subject': 'Đánh giá mới: English Cùng Cô Ngân',
         '_template': 'table',
