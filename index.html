@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap">
 <style>
-/* Layout: one column, wordmark, then a two-page review form (page 1 rating and comment, page 2 name). Dark green theme from the page cover. */
+/* Layout: one column, wordmark, then a two-page review form (page 1 comment, page 2 name). Dark green theme from the page cover. */
 :root {
   --bg: #0a100f;
   --panel: #0f1d1a;
@@ -62,7 +62,6 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   .sec h2 { margin: 0 0 14px; font-size: 24px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
-  .card .stars { color: var(--gold-text); letter-spacing: 0.12em; font-size: 17px; line-height: 1; }
   .card p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
   .card .who { color: var(--muted); font-size: 14.5px; }
 </style>
@@ -80,11 +79,6 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   input[type="text"], textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; background: var(--field); color: var(--field-ink); font: inherit; line-height: 1.5; }
   textarea { min-height: 150px; resize: vertical; }
   ::placeholder { color: #6b7774; }
-  .rate { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
-  .rate input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .rate label { cursor: pointer; font-size: 34px; line-height: 1; padding: 2px 3px; color: #3b5750; }
-  .rate input:checked ~ label, .rate label:hover, .rate label:hover ~ label { color: #e3c06f; }
-  .rate input:focus-visible + label { outline: 3px solid #fff3cf; outline-offset: 2px; border-radius: 6px; }
   .agree { display: flex; align-items: flex-start; gap: 10px; }
   .agree input { margin-top: 5px; width: 18px; height: 18px; accent-color: #d9b865; flex: none; }
   .agree label { font-weight: 400; color: var(--muted); }
@@ -105,16 +99,6 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   <form id="form" novalidate>
     <div class="page" id="p1">
       <p class="step">Trang 1 / 2</p>
-      <fieldset class="field">
-        <legend>Mức hài lòng</legend>
-        <div class="rate" id="rate">
-          <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 sao" aria-label="5 sao">★</label>
-          <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 sao" aria-label="4 sao">★</label>
-          <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 sao" aria-label="3 sao">★</label>
-          <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 sao" aria-label="2 sao">★</label>
-          <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 sao" aria-label="1 sao">★</label>
-        </div>
-      </fieldset>
       <div class="field">
         <label for="review">Nhận xét</label>
         <textarea id="review" name="review" maxlength="2000"></textarea>
@@ -147,7 +131,7 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
 </section>
 </div>
 
-<!-- Nhận xét đã duyệt: mỗi mục có name, rating (1-5), text. Danh sách này do cô duyệt, không ai tự thêm vào được. Khi để trống, phần nhận xét được ẩn. -->
+<!-- Nhận xét đã duyệt: mỗi mục có name và text. Danh sách này do cô duyệt, không ai tự thêm vào được. Khi để trống, phần nhận xét được ẩn. -->
 <script type="application/json" id="reviews-data">[]</script>
 <script>
 (function () {
@@ -162,13 +146,9 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   var wall = $('wall');
   data.forEach(function (r) {
     var li = document.createElement('li'); li.className = 'card';
-    var n = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
-    var st = document.createElement('div'); st.className = 'stars';
-    st.textContent = '★★★★★'.slice(0, n);
-    st.setAttribute('role', 'img'); st.setAttribute('aria-label', n + ' trên 5 sao');
     var p = document.createElement('p'); p.textContent = r.text || '';
     var w = document.createElement('div'); w.className = 'who'; w.textContent = r.name || '';
-    li.appendChild(st); li.appendChild(p); li.appendChild(w); wall.appendChild(li);
+    li.appendChild(p); li.appendChild(w); wall.appendChild(li);
   });
   $('wallsec').hidden = data.length === 0;
 
@@ -178,8 +158,6 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
   function say(msg, bad) { status.textContent = msg; status.className = bad ? 'bad' : ''; }
 
   function goNext() {
-    var rated = form.querySelector('input[name="rating"]:checked');
-    if (!rated) { say('Phụ huynh chọn số sao giúp cô nhé.', true); form.querySelector('input[name="rating"]').focus(); return; }
     if ($('review').value.trim().length < 10) { say('Nhận xét cần có ít nhất 10 ký tự.', true); $('review').focus(); return; }
     say('', false); p1.hidden = true; p2.hidden = false; $('name').focus();
   }
@@ -192,12 +170,11 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
     e.preventDefault();
     if (!p1.hidden) { goNext(); return; }
     var name = $('name').value.trim();
-    var rated = form.querySelector('input[name="rating"]:checked');
     var text = $('review').value.trim();
 
     if (!name) { say('Phụ huynh nhập tên giúp cô nhé.', true); $('name').focus(); return; }
     if (!$('agree').checked) { say('Phụ huynh tích đồng ý hiển thị thì cô mới đăng được nhận xét.', true); $('agree').focus(); return; }
-    if (!rated || text.length < 10) { goBack(); say('Phụ huynh kiểm tra lại sao và nhận xét nhé.', true); return; }
+    if (text.length < 10) { goBack(); say('Nhận xét cần có ít nhất 10 ký tự.', true); return; }
     if (!FORM_EMAIL) { say('Trang chưa nối với email nhận đánh giá nên chưa gửi được.', true); return; }
 
     send.disabled = true; say('Đang gửi...', false);
@@ -206,7 +183,6 @@ body { background: radial-gradient(ellipse 760px 480px at 50% 190px, #1b6558 0%,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         'Tên phụ huynh': name,
-        'Số sao': rated.value + '/5',
         'Nhận xét': text,
         '_subject': 'Đánh giá mới: English Cùng Cô Ngân',
         '_template': 'table',
