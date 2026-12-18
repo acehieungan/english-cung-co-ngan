@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:ital,wght@1,500;1,700;1,800&display=swap"></noscript>
 <style>
-/* Layout: one column, wordmark, a thank-you invitation, then a two-page review form (page 1 comment, page 2 name). Whole page is gold: one top-to-bottom ramp of gold shades that fills the first screen (light at the top, darker step by step toward the bottom, then the darkest gold continues below); fonts load without blocking the first paint; white form card with a gold frame on the same light-to-dark order; deep green text and buttons. */
+/* Layout: one column, wordmark, a thank-you invitation, then a two-page review form (page 1 comment, page 2 name). Whole page is gold: one top-to-bottom ramp of gold shades that fills the first screen (light at the top, gently darker toward the bottom, never brown, then the last gold continues below); fonts load without blocking the first paint; white form card with a gold frame on the same light-to-dark order; deep green text and buttons. */
 :root {
-  --bg: #ffda6c;
+  --bg: #ffd666;
   --panel: #ffffff;
   --line: #e8b94a;
   --ink: #12332c;
@@ -30,8 +30,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { min-height: 100vh; min-height: 100svh; background-color: #b8730a;
-  background-image: linear-gradient(180deg, #fff1b8 0%, #ffe68f 12%, #ffda6c 25%, #ffcc4d 38%, #f8bb35 52%, #eaa626 66%, #d89116 80%, #c47f0e 92%, #b8730a 100%);
+body { min-height: 100vh; min-height: 100svh; background-color: #ebad2d;
+  background-image: linear-gradient(180deg, #fff6d0 0%, #ffeba6 14%, #ffe083 28%, #ffd666 42%, #fccd4f 56%, #f7c241 70%, #f1b736 84%, #ebad2d 100%);
   background-repeat: no-repeat; background-position: top; background-size: 100% 100vh; background-size: 100% 100svh;
   color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
 [hidden] { display: none !important; }
@@ -81,7 +81,7 @@ body { min-height: 100vh; min-height: 100svh; background-color: #b8730a;
 </section>
 
 <style>
-  form, .done { border: 2px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, #fff3b8 0%, #ffe27a 25%, #f6c445 50%, #e0a526 75%, #c98a14 100%) border-box; border-radius: 18px; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 14px 34px rgba(150,100,0,0.22); }
+  form, .done { border: 2px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, #fff3b8 0%, #ffe27a 25%, #f8cd50 50%, #efb836 75%, #e3a62a 100%) border-box; border-radius: 18px; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 14px 34px rgba(150,100,0,0.22); }
   .page { display: flex; flex-direction: column; gap: 18px; }
   .step { margin: 0; color: var(--muted); font-size: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
